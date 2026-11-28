@@ -311,6 +311,15 @@ footer{border-top:1px solid var(--hair);padding:36px 0 120px;color:#6f6984;font-
 @keyframes uChase{0%,30%{opacity:1}31%,100%{opacity:.25}}
 @keyframes uScan{to{background-position:20px 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* landing-page preview of live UFO landings */
+.ufo-peek{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;margin-top:22px;max-width:460px;padding:12px 14px;border:1px solid rgba(109,255,180,.45);background:rgba(4,20,12,.72);backdrop-filter:blur(6px);color:var(--ink);text-decoration:none;box-shadow:0 0 30px rgba(109,255,180,.12)}
+.ufo-peek:hover{border-color:var(--green);box-shadow:0 0 40px rgba(109,255,180,.3)}
+.ufo-peek .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1s steps(1) infinite}
+.ufo-peek .pk-k{font:900 10px/1 Inter,sans-serif;letter-spacing:.24em;color:var(--green)}
+.ufo-peek .pk-n{font:700 12px/1 Inter,sans-serif;color:var(--muted);text-align:right}
+.ufo-peek .pk-n b{font:400 22px/1 Anton,Impact,sans-serif;color:var(--ink)}
+.ufo-peek .pk-l{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--ink);min-height:1.4em}
+.ufo-peek .pk-go{grid-column:1/-1;font:900 10px/1 Inter,sans-serif;letter-spacing:.24em;color:var(--tape)}
 /* landings detected: live quakes as UFO touchdowns */
 .ufo{border-top:1px solid var(--hair);padding:clamp(40px,6vw,72px) 0}
 .ufo .h2{color:var(--green);text-shadow:0 0 28px rgba(109,255,180,.45)}
@@ -379,6 +388,7 @@ footer{border-top:1px solid var(--hair);padding:36px 0 120px;color:#6f6984;font-
       <a class="cta" href="#join">JOIN THE CONGREGATION</a>
       <div class="count"><small>THE VISIT · FRI 11.6</small><b id="heroCount">—</b></div>
     </div>
+    <a class="ufo-peek" href="#landings" aria-label="See the live UFO landings map"><span class="dot"></span><span class="pk-k">LIVE · LANDINGS DETECTED</span><span class="pk-n"><b id="pkCount">—</b> in 24 hrs</span><span class="pk-l" id="pkLast">Scanning the skies…</span><span class="pk-go">SEE THE MAP ↓</span></a>
   </div>
   <div class="art">
     <div class="mugwrap">
@@ -988,6 +998,7 @@ if (saved) { try { unlock(JSON.parse(saved)); } catch {} }
    ships.appendChild(g);}
   seen=new Set(qs.map(q=>q.id));first=false;
   const top=qs[qs.length-1],latest=[...qs].sort((a,b)=>b.time-a.time);
+  const pc=$("pkCount"),pl=$("pkLast");if(pc)pc.textContent=qs.length;if(pl&&latest[0])pl.textContent="Latest: M"+latest[0].mag.toFixed(1)+" · "+latest[0].place+" · "+ago(latest[0].time)+(top&&top!==latest[0]?"  ·  Biggest: M"+top.mag.toFixed(1):"");
   $('uCount').textContent=qs.length;$('uMax').textContent=top?'M'+top.mag.toFixed(1):'—';$('uLast').textContent=latest[0]?ago(latest[0].time):'—';
   const log=$('uLog');log.textContent='';
   for(const q of latest.slice(0,8)){const li=document.createElement('li');if(q.mag>=5)li.className='big';const b=document.createElement('b');b.textContent='M'+q.mag.toFixed(1);li.append(b,document.createTextNode(q.place+' · '+ago(q.time)));log.appendChild(li);}
