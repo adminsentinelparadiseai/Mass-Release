@@ -612,7 +612,7 @@ footer{border-top:1px solid var(--hair);padding:36px 0 120px;color:#6f6984;font-
   <footer>© <span id="yr"></span> Church of Latter-day Hoes, a Sentinel Paradise company. Not affiliated with any religious organization. Sound effects are part of the art.
     <details class="rules"><summary>Giveaway official rules</summary>
       <p>No purchase necessary. Open to legal U.S. residents 18 and older. Enter by joining the list on this page before the end time below; one entry per person (duplicate emails or phone numbers don't count). Earn one bonus entry for each new person who joins using your personal link; fake, duplicate or self-made entries are void.</p>
-      <p>Prize: <span class="gwPrize"></span> each to <span class="gwWinners"></span> winners, sent as a digital gift card. Ends <span class="gwEnds"></span>. Winners are picked at random from all entries at the premiere and contacted by the email or phone they signed up with; a winner who doesn't reply within 7 days is replaced. Odds depend on the number of entries. Void where prohibited. Sponsor: Sentinel Paradise. Not sponsored or endorsed by any gas station or card issuer.</p>
+      <p>Prize: <span class="gwPrize"></span> each to <span class="gwWinners"></span> winners, sent as a digital gift card. Ends <span class="gwEnds"></span>. Winners are picked at random from all entries on January 1, 2027 and contacted by the email or phone they signed up with; a winner who doesn't reply within 7 days is replaced. Odds depend on the number of entries. Void where prohibited. Sponsor: Sentinel Paradise. Not sponsored or endorsed by any gas station or card issuer.</p>
     </details></footer>
 </div>
 <button id="mute" style="display:none">SOUND: ON</button>
@@ -680,8 +680,8 @@ const CONFIG = {
   PREMIERE: "2026-11-06T18:00:00-08:00",
   // Your artist name for the PRIME SUSPECT spotlight ("" shows WANTED FOR MASSACRE)
   ARTIST: "Minister Energi",
-  // Signup giveaway: drawn at the premiere
-  GIVEAWAY: { PRIZE: "$50 gas card", WINNERS: 3 },
+  // Signup giveaway: entries close at ENDS, winners drawn New Year's Day
+  GIVEAWAY: { PRIZE: "$50 gas card", WINNERS: 3, ENDS: "2027-01-01T00:00:00-08:00" },
   LINKS: [
     ["Spotify · Apple · All platforms", "https://distrokid.com/hyperfollow/ministerenergi/massacre-feat-marz"],
     ["Instagram", "https://instagram.com/therealmarztrip"],
@@ -703,9 +703,9 @@ if (CONFIG.ARTIST) { $("#starName").textContent = CONFIG.ARTIST; $("#starKicker"
 (() => { const end = new Date(CONFIG.PREMIERE).getTime(), el = $("#heroCount");
   const t = () => { const d = Math.max(0, end - Date.now()); el.textContent = d ? `${Math.floor(d/864e5)}D ${String(Math.floor(d/36e5)%24).padStart(2,"0")}H ${String(Math.floor(d/6e4)%60).padStart(2,"0")}M ${String(Math.floor(d/1e3)%60).padStart(2,"0")}S` : "LIVE NOW"; };
   t(); setInterval(t, 1000); })();
-const GW = CONFIG.GIVEAWAY, gwEnds = new Date(CONFIG.PREMIERE).toLocaleString("en-US", {weekday:"short", month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/Los_Angeles"}) + " PT";
-document.querySelectorAll(".gwLine").forEach(e => e.textContent = `Join = 1 entry to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn live at the premiere, ${gwEnds}.`);
-document.querySelectorAll(".gwVault").forEach(e => e.textContent = `You're entered to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn live at the premiere, ${gwEnds}.`);
+const GW = CONFIG.GIVEAWAY, gwEnds = new Date(GW.ENDS || CONFIG.PREMIERE).toLocaleString("en-US", {weekday:"short", month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/Los_Angeles"}) + " PT";
+document.querySelectorAll(".gwLine").forEach(e => e.textContent = `Join = 1 entry to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn New Year's Day (entries close ${gwEnds}).`);
+document.querySelectorAll(".gwVault").forEach(e => e.textContent = `You're entered to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn New Year's Day (entries close ${gwEnds}).`);
 document.querySelectorAll(".gwPrize").forEach(e => e.textContent = "one " + GW.PRIZE);
 document.querySelectorAll(".gwWinners").forEach(e => e.textContent = GW.WINNERS);
 document.querySelectorAll(".gwEnds").forEach(e => e.textContent = gwEnds);
