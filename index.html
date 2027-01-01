@@ -358,6 +358,16 @@ footer{border-top:1px solid var(--hair);padding:36px 0 120px;color:#6f6984;font-
 .ufo-log li.big{border-color:var(--red)}
 .ufo-log li b{color:var(--ink);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.02em;margin-right:6px}
 .ufo-src{margin:14px 0 0;font-size:12px;color:var(--muted)}
+.flood{border-top:1px solid var(--hair);padding:clamp(40px,6vw,72px) 0}
+.flood .h2{color:var(--green);text-shadow:0 0 28px rgba(109,255,180,.45)}
+.flood-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:clamp(20px,4vw,48px);margin-top:8px}
+.flood-row a{display:block;border-top:1px solid var(--hair);padding:24px 0;color:var(--ink);text-decoration:none}
+.flood-row a b{display:block;font:400 clamp(24px,3vw,34px)/1.05 Anton,Impact,sans-serif;transition:color .2s}
+.flood-row a span{display:block;margin-top:8px;font:900 10px Inter,sans-serif;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.flood-row a:hover b{color:var(--green)}
+.flood-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,2.5vw,28px);margin-top:8px}
+.flood-grid figure{margin:0}
+.flood-grid figcaption{margin-top:10px;font:900 10px Inter,sans-serif;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
 @media(max-width:560px){.ufo-stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ufo-scan,.ship .beam,.ship .hover,.ship .ring{animation:none}}
 /* caught on camera reel */
@@ -522,7 +532,7 @@ label,.or,.scene-cap,.disco-row a span,.cat h3{font-family:var(--mono);font-weig
   <div class="tap">TAP TO ENTER · SOUND ON</div>
 </div>
 
-<div class="ticker"><b>● LIVE</b><div><span>BREAKING: UNIDENTIFIED CRAFT HOVERING OVER NORTH LONG BEACH &nbsp;•&nbsp; WITNESSES REPORT GREEN LIGHTS &nbsp;•&nbsp; CAUSE OF DEATH STILL UNKNOWN &nbsp;•&nbsp; "MASSACRE" OUT NOW ON ALL PLATFORMS &nbsp;•&nbsp; GAS CARD GIVEAWAY: 3 WINNERS DRAWN NEW YEAR'S DAY &nbsp;•&nbsp; LIVE UFO LANDINGS MAP UPDATES EVERY 5 MINUTES &nbsp;•&nbsp; NEW TRANSMISSIONS EVERY WEEK &nbsp;•&nbsp; AUTHORITIES URGE RESIDENTS TO JOIN THE CONGREGATION &nbsp;•&nbsp; CHURCH OF LATTER-DAY H.O.E.S. &nbsp;•&nbsp;</span></div></div>
+<div class="ticker"><b>● LIVE</b><div><span>BREAKING: UNIDENTIFIED CRAFT HOVERING OVER NORTH LONG BEACH &nbsp;•&nbsp; WITNESSES REPORT GREEN LIGHTS &nbsp;•&nbsp; CAUSE OF DEATH STILL UNKNOWN &nbsp;•&nbsp; "MASSACRE" OUT NOW ON ALL PLATFORMS &nbsp;•&nbsp; GAS CARD GIVEAWAY: ENTRIES CLOSED, 3 WINNERS ANNOUNCED HERE &nbsp;•&nbsp; LIVE UFO LANDINGS MAP UPDATES EVERY 5 MINUTES &nbsp;•&nbsp; NEW TRANSMISSIONS EVERY WEEK &nbsp;•&nbsp; AUTHORITIES URGE RESIDENTS TO JOIN THE CONGREGATION &nbsp;•&nbsp; CHURCH OF LATTER-DAY H.O.E.S. &nbsp;•&nbsp;</span></div></div>
 
 <section class="guest" id="guest" hidden>
   <div class="clip">
@@ -618,13 +628,73 @@ label,.or,.scene-cap,.disco-row a span,.cat h3{font-family:var(--mono);font-weig
         <li><time datetime="2026-12-28">Dec 28, 2026</time>
           <div><b>A 190-foot rocket came down Cherry Avenue after dark.</b>
           <span>The first stage of Relativity Space&#39;s Terran R &mdash; 13 engines, built in Long Beach &mdash; moved through North Long Beach on its way to a barge for Mississippi.</span></div></li>
-      </ol>
-      <p class="evd-close">Twenty-nine days apart. Both dated. Both public. We are not going to tell you what it means &mdash; that part is yours.</p>
+  <li><time datetime="2027-01-01">Jan 1, 2027</time>
+    <div><b>A flash flood warning named Long Beach.</b>
+    <span>The National Weather Service put Long Beach under a flash flood warning, with a coastal flood advisory running into January 2 and rainfall rates of up to two inches an hour.</span></div></li>
+</ol>
+<p class="evd-close">Thirty-three days, three dates. All three public, all three stamped. We are not going to tell you what it means &mdash; that part is yours.</p>
       <a class="evd-cta" href="/soulseer/">Sit with Soul Seer &rarr;</a>
       <span class="evd-fine">Soul Seer sessions are one-to-one clarity work. No outcome is promised or guaranteed, and nothing in a session is medical, legal, psychological or financial advice. See the <a href="/soulseer/terms.html">session terms</a>.</span>
     </div>
   </div>
 </section>
+
+<div class="wrap">
+  <section class="ufo" id="landings" aria-labelledby="landH">
+    <p class="eyebrow">● The Mission · MARZ TRIP · Live, last 24 hours</p>
+    <h2 class="h2" id="landH">LANDINGS DETECTED</h2>
+    <p class="lede">The mission field of the Church of Latter-Day H.O.E.S. Every time the ground shakes, they're touching down. Each ship below is a real earthquake from the last 24 hours. The bigger the quake, the bigger the ship.</p>
+    <div class="ufo-stats">
+      <div><b id="uCount">—</b><span>landings today</span></div>
+      <div><b id="uMax">—</b><span>biggest ship</span></div>
+      <div><b id="uLast">—</b><span>latest touchdown</span></div>
+    </div>
+    <div class="ufo-map" id="uMap">
+      <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map with UFOs at the locations of today's earthquakes">
+        <defs>
+          <linearGradient id="uBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dffb4" stop-opacity=".75"/><stop offset="1" stop-color="#6dffb4" stop-opacity="0"/></linearGradient>
+          <radialGradient id="uDome" cx=".4" cy=".35"><stop offset="0" stop-color="#eafff4"/><stop offset="1" stop-color="#2fae74"/></radialGradient>
+          <filter id="uGlow"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <g id="uGrid"></g><path id="uLand" fill="rgba(109,255,180,.07)" stroke="rgba(109,255,180,.35)" stroke-width=".6"/>
+        <g id="uShips"></g>
+      </svg>
+      <div class="ufo-tip" id="uTip" hidden></div>
+      <div class="ufo-scan" aria-hidden="true"></div>
+    </div>
+    <ol class="ufo-log" id="uLog"><li>Scanning the skies…</li></ol>
+    <p class="ufo-src">Earthquake data from the U.S. Geological Survey, refreshed every 5 minutes. The UFOs are part of the art.</p>
+  </section>
+
+<section class="flood" id="flood" aria-labelledby="floodH">
+    <p class="eyebrow">● The Mission · MARZ TRIP · Live, today</p>
+    <h2 class="h2" id="floodH">THE BOAT'S ON THE DOCK</h2>
+    <p class="lede">The ark was finished before it ever rained. Same city. Same map. Read it where it was filed.</p>
+    <div class="flood-row">
+      <a href="https://forecast.weather.gov/wwamap/wwatxtget.php?cwa=LOX&amp;wwa=flash+flood+warning" target="_blank" rel="noopener"><b>Flash flood warning</b><span>National Weather Service · Los Angeles/Oxnard · Long Beach named</span></a>
+      <a href="https://www.foxla.com/live-blog/news/la-rain-new-years-day-2027" target="_blank" rel="noopener"><b>New Year's Day storm</b><span>FOX 11 Los Angeles · Live coverage · Jan 1, 2027</span></a>
+      <a href="https://www.weather.gov/wwamap/wwatxtget.php?cwa=usa&amp;wwa=all" target="_blank" rel="noopener"><b>Every warning in force</b><span>National Weather Service · National watch &amp; warning map</span></a>
+    </div>
+    <div class="flood-grid" id="floodGrid"></div>
+    <p class="ufo-src">Warnings and coverage are the outlets' own, linked where they were published. The flood is not part of the art.</p>
+</section>
+<script>
+/* FLOOD VIDEOS — add one entry per video, then the section shows itself.
+   YouTube: {yt:"VIDEO_ID", cap:"LABEL"}   Local file: {src:"clip.mp4", cap:"LABEL"} */
+(function(){
+  var FLOOD_VIDEOS = [];
+  var sec = document.getElementById('flood'), grid = document.getElementById('floodGrid');
+  if (!sec || !grid || !FLOOD_VIDEOS.length) return;
+  grid.innerHTML = FLOOD_VIDEOS.map(function(v){
+    var inner = v.yt
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + v.yt + '?rel=0" title="' + (v.cap||'') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'
+      : '<video src="' + v.src + '" controls playsinline preload="metadata"></video>';
+    return '<figure><div class="video">' + inner + '</div>' + (v.cap ? '<figcaption>' + v.cap + '</figcaption>' : '') + '</figure>';
+  }).join('');
+  sec.hidden = false;
+})();
+</script>
+</div>
 
 <section class="tx" id="transmissions" aria-labelledby="txH">
   <p class="eyebrow">● Transmissions · Updated weekly</p>
@@ -646,15 +716,14 @@ label,.or,.scene-cap,.disco-row a span,.cat h3{font-family:var(--mono);font-weig
         <p>I look into your eyes and remind you who you are. Clarity sessions for founders and leaders whose decisions move money.</p>
         <a class="go" href="/soulseer/">Book a Soul Reset →</a></article></li>
       <li><article id="tx-2026-11-29"><time datetime="2026-11-29">Nov 29, 2026</time><span class="new">NEW</span>
-        <h3>Gas card giveaway runs to New Year's</h3>
-        <p>Three winners get a $50 gas card, drawn January 1, 2027. Join once, then share your link for bonus entries.</p>
-        <a class="go" href="#join">Enter free →</a></article></li>
+        <h3>Gas card giveaway: entries closed</h3>
+        <p>Entries closed January 1, 2027. Three winners each get a $50 gas card, and the names are announced here.</p></article></li>
     </ol>
     <aside class="tx-side" aria-label="Coming up">
       <h3>Coming up</h3>
       <ol>
         <li><b>Soul Seer sessions</b><span>Open now · From $1,000 · <a href="/soulseer/" style="color:var(--green)">Book</a></span></li>
-        <li><b>Gas card draw</b><span>Jan 1, 2027 · 3 winners · $50 each</span></li>
+        <li><b>Gas card draw</b><span>Entries closed Jan 1, 2027 · 3 winners · $50 each · names coming</span></li>
         <li><b>New landings</b><span>Live, every 5 minutes</span></li>
       </ol>
     </aside>
@@ -718,7 +787,7 @@ label,.or,.scene-cap,.disco-row a span,.cat h3{font-family:var(--mono);font-weig
         <p class="eyebrow">Members only</p>
         <h2 class="h2">JOIN THE CONGREGATION</h2>
         <p class="lede">The song, the visual and door #3 are locked. Get on the list or get left outside.</p>
-        <div class="gw"><b>WIN GAS MONEY</b><span class="gwLine"></span> Share your link after you join for bonus entries.</div>
+        <div class="gw"><b>WIN GAS MONEY</b><span class="gwLine"></span></div>
         <label for="name">First name</label>
         <input id="name" type="text" autocomplete="given-name" maxlength="40" placeholder="What do we call you">
         <label for="email">Email</label>
@@ -746,7 +815,7 @@ label,.or,.scene-cap,.disco-row a span,.cat h3{font-family:var(--mono);font-weig
       <div>
         <p class="eyebrow">Gas card giveaway</p>
         <h2 class="h2">YOUR ENTRIES</h2>
-        <p class="lede"><span class="gwVault"></span> Every friend who joins through <b style="color:var(--ink)">your link</b> = +1 bonus entry.</p>
+        <p class="lede"><span class="gwVault"></span></p>
         <input id="myLink" readonly aria-label="Your personal invite link">
         <button id="copyLink">COPY MY LINK</button>
       </div>
@@ -773,31 +842,6 @@ label,.or,.scene-cap,.disco-row a span,.cat h3{font-family:var(--mono);font-weig
     </div>
   </section>
 
-  <section class="ufo" id="landings" aria-labelledby="landH">
-    <p class="eyebrow">● The Mission · MARZ TRIP · Live, last 24 hours</p>
-    <h2 class="h2" id="landH">LANDINGS DETECTED</h2>
-    <p class="lede">The mission field of the Church of Latter-Day H.O.E.S. Every time the ground shakes, they're touching down. Each ship below is a real earthquake from the last 24 hours. The bigger the quake, the bigger the ship.</p>
-    <div class="ufo-stats">
-      <div><b id="uCount">—</b><span>landings today</span></div>
-      <div><b id="uMax">—</b><span>biggest ship</span></div>
-      <div><b id="uLast">—</b><span>latest touchdown</span></div>
-    </div>
-    <div class="ufo-map" id="uMap">
-      <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map with UFOs at the locations of today's earthquakes">
-        <defs>
-          <linearGradient id="uBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6dffb4" stop-opacity=".75"/><stop offset="1" stop-color="#6dffb4" stop-opacity="0"/></linearGradient>
-          <radialGradient id="uDome" cx=".4" cy=".35"><stop offset="0" stop-color="#eafff4"/><stop offset="1" stop-color="#2fae74"/></radialGradient>
-          <filter id="uGlow"><feGaussianBlur stdDeviation="2.2"/></filter>
-        </defs>
-        <g id="uGrid"></g><path id="uLand" fill="rgba(109,255,180,.07)" stroke="rgba(109,255,180,.35)" stroke-width=".6"/>
-        <g id="uShips"></g>
-      </svg>
-      <div class="ufo-tip" id="uTip" hidden></div>
-      <div class="ufo-scan" aria-hidden="true"></div>
-    </div>
-    <ol class="ufo-log" id="uLog"><li>Scanning the skies…</li></ol>
-    <p class="ufo-src">Earthquake data from the U.S. Geological Survey, refreshed every 5 minutes. The UFOs are part of the art.</p>
-  </section>
 
 <section class="area51" id="arrival">
     <p class="eyebrow">The Mission · Arrival Directory</p>
@@ -919,7 +963,7 @@ const CONFIG = {
   // Your artist name for the PRIME SUSPECT spotlight ("" shows WANTED FOR MASSACRE)
   ARTIST: "Minister Energi",
   // Signup giveaway: entries close at ENDS, winners drawn New Year's Day
-  GIVEAWAY: { PRIZE: "$50 gas card", WINNERS: 3, ENDS: "2027-01-01T00:00:00-08:00" },
+  GIVEAWAY: { PRIZE: "$50 gas card", WINNERS: 3, ENDS: "2027-01-01T00:00:00-08:00", CLOSED: true, WINNER_NAMES: [] },
   LINKS: [
     ["Spotify · Apple · All platforms", "https://distrokid.com/hyperfollow/ministerenergi/massacre-feat-marz"],
     ["Instagram", "https://instagram.com/therealmarztrip"],
@@ -938,12 +982,14 @@ const store = { get(k){ try { return localStorage.getItem(k); } catch { return n
 $("#yr").textContent = new Date().getFullYear();
 if (CONFIG.ARTIST) { $("#starName").textContent = CONFIG.ARTIST; $("#starKicker").textContent = "PRIME SUSPECT · WANTED FOR MASSACRE"; }
 // hero countdown to the premiere
-(() => { const end = new Date(CONFIG.GIVEAWAY.ENDS || CONFIG.PREMIERE).getTime(), el = $("#heroCount");
+(() => { const el = $("#heroCount");
+  if (CONFIG.GIVEAWAY.CLOSED) { el.textContent = "ENTRIES CLOSED"; return; }
+  const end = new Date(CONFIG.GIVEAWAY.ENDS || CONFIG.PREMIERE).getTime();
   const t = () => { const d = Math.max(0, end - Date.now()); el.textContent = d ? `${Math.floor(d/864e5)}D ${String(Math.floor(d/36e5)%24).padStart(2,"0")}H ${String(Math.floor(d/6e4)%60).padStart(2,"0")}M ${String(Math.floor(d/1e3)%60).padStart(2,"0")}S` : "LIVE NOW"; };
   t(); setInterval(t, 1000); })();
 const GW = CONFIG.GIVEAWAY, gwEnds = new Date(GW.ENDS || CONFIG.PREMIERE).toLocaleString("en-US", {weekday:"short", month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/Los_Angeles"}) + " PT";
-document.querySelectorAll(".gwLine").forEach(e => e.textContent = `Join = 1 entry to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn New Year's Day (entries close ${gwEnds}).`);
-document.querySelectorAll(".gwVault").forEach(e => e.textContent = `You're entered to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn New Year's Day (entries close ${gwEnds}).`);
+document.querySelectorAll(".gwLine").forEach(e => e.textContent = GW.CLOSED ? `Entries are closed. ${GW.WINNERS} winners of a ${GW.PRIZE} are announced here.` : `Join = 1 entry to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn New Year's Day (entries close ${gwEnds}).`);
+document.querySelectorAll(".gwVault").forEach(e => e.textContent = GW.CLOSED ? `Entries are closed. ${GW.WINNERS} winners of a ${GW.PRIZE} are announced here.` : `You're entered to win a ${GW.PRIZE}. ${GW.WINNERS} winners drawn New Year's Day (entries close ${gwEnds}).`);
 document.querySelectorAll(".gwPrize").forEach(e => e.textContent = "one " + GW.PRIZE);
 document.querySelectorAll(".gwWinners").forEach(e => e.textContent = GW.WINNERS);
 document.querySelectorAll(".gwEnds").forEach(e => e.textContent = gwEnds);
@@ -1078,8 +1124,7 @@ function beamSound(){
 
 $("#enter").addEventListener("click", () => {
   $("#enter").remove(); $("#mute").style.display = "block"; ac = new (window.AudioContext || window.webkitAudioContext)(); startBed(); // UFO intro off until there is a real render: craftShow();
-  // page 2 = signup for anyone not in yet; members go straight to page 3
-  if (!document.body.classList.contains("unlocked")) document.body.classList.add("step2");
+  // Gas-card raffle closed 1/1/2027: no signup gate. #join stays open for anyone who wants in.
 });
 function toLanding(){ if (!document.body.classList.contains("step2")) return; document.body.classList.remove("step2"); scrollTo(0, 0); }
 $("#skipGate").addEventListener("click", e => { e.preventDefault(); toLanding(); });
@@ -1264,7 +1309,7 @@ if (saved) { try { unlock(JSON.parse(saved)); } catch {} }
 })();
 </script>
 <script>
-(()=>{const els=document.querySelectorAll('.reel,.drop,.disco,.ufo,.area51,.prod');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;els.forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});els.forEach(e=>io.observe(e));})();
+(()=>{const els=document.querySelectorAll('.reel,.drop,.disco,.ufo,.flood,.area51,.prod');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;els.forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});els.forEach(e=>io.observe(e));})();
 (()=>{const map=[['uCount','sgCount'],['uMax','sgMax'],['uLast','sgLast']];const sync=()=>map.forEach(([a,b])=>{const A=document.getElementById(a),B=document.getElementById(b);if(A&&B&&A.textContent.trim()&&A.textContent!=='—')B.textContent=A.textContent});sync();setInterval(sync,3000);})();
 </script>
 </body>
