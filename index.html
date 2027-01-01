@@ -1052,7 +1052,7 @@ addEventListener("resize", size); size(); requestAnimationFrame(loop);
 
 let ac, master, sirenGain, heliGain, muted = false, whoopTimer;
 // Background song: MASSACRE (M MIX 3), played as mixed, under the sirens
-const bed = new Audio("massacre.m4a?v=3"); bed.loop = true; bed.preload = "auto"; bed.preservesPitch = bed.mozPreservesPitch = bed.webkitPreservesPitch = false;
+const bed = new Audio("massacre-raw.m4a?v=1"); bed.loop = true; bed.preload = "auto"; bed.preservesPitch = bed.mozPreservesPitch = bed.webkitPreservesPitch = false;
 const BED_RATE = 1, BED_VOL = 1;
 function startBed(){
   try {
